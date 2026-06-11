@@ -1,0 +1,19 @@
+{
+  "name": "chatgptmock",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"npm:dev:backend\" \"npm:dev:frontend\"",
+    "dev:backend": "python -m uvicorn app.main:app --reload --app-dir backend",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "test": "npm run test:backend && npm run test:frontend",
+    "test:backend": "pytest",
+    "test:frontend": "npm --prefix frontend run test -- --run",
+    "lint": "ruff check backend && npm --prefix frontend run lint",
+    "format": "ruff format backend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "playwright": "^1.60.0"
+  }
+}
